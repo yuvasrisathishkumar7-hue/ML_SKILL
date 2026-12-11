@@ -1,10 +1,14 @@
-# SALES PREDICTION USING SIMPLE LINEAR REGRESSION
+# WEEK 1: SALES PREDICTION USING SIMPLE LINEAR REGRESSION
+
+---
 
 ## PROJECT OVERVIEW
 
-This project focuses on predicting sales using the Superstore Dataset – Final. It uses Python, Pandas, NumPy, Matplotlib, and Scikit-learn to build a Linear Regression model.
+This project focuses on predicting sales using the Superstore Dataset – Final. It uses Python, Pandas, NumPy, Matplotlib, and Scikit-learn to build and evaluate a Linear Regression model.
 
-The project examines the relationship between Quantity, Discount, and Sales. It includes dataset exploration, model training, sales prediction, model evaluation, and visualization of actual and predicted sales values.
+The project examines the relationship between Quantity, Discount, and Sales. It includes dataset exploration, model training, sales prediction, performance evaluation, and visualization of actual and predicted sales values.
+
+---
 
 ## OBJECTIVES
 
@@ -18,6 +22,8 @@ The project examines the relationship between Quantity, Discount, and Sales. It 
 - Visualize actual and predicted sales values.
 - Predict sales for new input values.
 
+---
+
 ## TECHNOLOGIES USED
 
 - Python
@@ -28,7 +34,9 @@ The project examines the relationship between Quantity, Discount, and Sales. It 
 - Scikit-learn
 - Linear Regression
 
-## DATASET
+---
+
+## DATASET DETAILS
 
 **Dataset Name:** Superstore Dataset – Final
 
@@ -38,31 +46,36 @@ The project examines the relationship between Quantity, Discount, and Sales. It 
 
 ### KEY ATTRIBUTES
 
-- Quantity
-- Discount
-- Sales
+- **Quantity:** Number of products ordered.
+- **Discount:** Discount applied to the product.
+- **Sales:** Sales amount.
+
+---
 
 ## PROJECT WORKFLOW
 
-### STEP 1: IMPORT REQUIRED LIBRARIES AND LOAD THE DATASET
+### STEP 1: IMPORT LIBRARIES AND LOAD DATASET
 
-Imported Pandas, NumPy, Matplotlib, and Scikit-learn libraries. Loaded the Superstore dataset and inspected its first five rows, shape, column names, and data types.
+Imported the required Python libraries and loaded the Superstore dataset using Pandas.
+
+Inspected the dataset using `head()`, `shape`, `info()`, and `describe()`.
 
 ### STEP 2: SELECT INPUT AND TARGET VARIABLES
 
-Selected Quantity and Discount as input features (X).
-
-Selected Sales as the target variable (y).
+- **Input Features (X):** Quantity and Discount.
+- **Target Variable (y):** Sales.
 
 ### STEP 3: SPLIT THE DATASET
 
 Split the dataset into training and testing sets using `train_test_split()`.
 
-Used 80% of the data for training and 20% for testing with `random_state=42`.
+- **Training Data:** 80%
+- **Testing Data:** 20%
+- **Random State:** 42
 
-### STEP 4: BUILD AND TRAIN THE LINEAR REGRESSION MODEL
+### STEP 4: BUILD AND TRAIN THE MODEL
 
-Created a Linear Regression model using Scikit-learn and trained it with the training dataset using `fit()`.
+Created a Linear Regression model using Scikit-learn and trained it using the training dataset with `fit()`.
 
 ### STEP 5: PREDICT SALES VALUES
 
@@ -72,40 +85,96 @@ Compared actual sales values with predicted sales values.
 
 ### STEP 6: EVALUATE MODEL PERFORMANCE
 
-Evaluated the model using:
-
-- **Mean Absolute Error (MAE):** Measures the average absolute difference between actual and predicted sales.
-- **R2 Score:** Measures how well the model explains variations in sales.
-
-Also displayed the model coefficients and intercept.
+Evaluated the model using Mean Absolute Error (MAE) and R2 Score. Also calculated the model coefficients and intercept.
 
 ### STEP 7: DATA VISUALIZATION
 
 Created a scatter plot to compare actual sales values with predicted sales values.
 
-### STEP 8: PREDICT SALES FOR NEW INPUT VALUES
+### STEP 8: NEW SALES PREDICTION
 
 Provided new input values for Quantity and Discount and used the trained model to predict the sales value.
 
+---
+
+## WORKFLOW DIAGRAM
+
+```mermaid
+flowchart TD
+    A[LOAD DATASET] --> B[DATA INSPECTION]
+    B --> C[SELECT INPUT FEATURES]
+    C --> D[SELECT TARGET VARIABLE]
+    D --> E[TRAIN TEST SPLIT]
+    E --> F[BUILD LINEAR REGRESSION MODEL]
+    F --> G[MODEL TRAINING]
+    G --> H[SALES PREDICTION]
+    H --> I[MODEL EVALUATION]
+    I --> J[DATA VISUALIZATION]
+    J --> K[NEW SALES PREDICTION]
+```
+
+---
+
+## MODEL DEVELOPMENT
+
+- **Input Features (X):** Quantity and Discount.
+- **Target Variable (y):** Sales.
+- **Algorithm:** Linear Regression.
+- **Training Data:** 80%.
+- **Testing Data:** 20%.
+- **Random State:** 42.
+
+---
+
+## MODEL EVALUATION RESULTS
+
+The trained Linear Regression model was evaluated using the following metrics:
+
+| Evaluation Metric | Actual Result |
+|---|---:|
+| Mean Absolute Error (MAE) | 274.98422630547105 |
+| R2 Score | 0.03625634814946256 |
+
+### MODEL COEFFICIENTS AND INTERCEPT
+
+| Parameter | Actual Result |
+|---|---:|
+| Quantity Coefficient | 52.74024386 |
+| Discount Coefficient | -128.73447597 |
+| Intercept | 46.94802033010245 |
+
+### EVALUATION SUMMARY
+
+- **MAE:** Measures the average absolute difference between actual and predicted sales values.
+- **R2 Score:** Measures how well the model explains variations in sales.
+- **Coefficients:** Represent the relationship between input features and predicted sales.
+- **Intercept:** Represents the constant value of the Linear Regression model.
+
+---
+
+## NEW SALES PREDICTION
+
+The trained model was used to predict sales for the following new input values:
+
+| Input / Output | Value |
+|---|---:|
+| Quantity | 7 |
+| Discount | 0.10 |
+| Predicted Sales | 403.25627973822117 |
+
+**Predicted Sales:** Approximately 403.26
+
+---
+
 ## DATA VISUALIZATIONS
 
-The project includes the following visualization generated by the code:
-
-### 1. ACTUAL SALES VS PREDICTED SALES – SCATTER PLOT
+### ACTUAL SALES VS PREDICTED SALES – SCATTER PLOT
 
 The scatter plot compares actual sales values with the predicted sales values generated by the Linear Regression model.
 
-<img width="668" height="509" alt="image" src="https://github.com/user-attachments/assets/191e820d-8f71-4b0e-b7d1-6a4714e31013" />
+![Actual Sales vs Predicted Sales](https://github.com/user-attachments/assets/191e820d-8f71-4b0e-b7d1-6a4714e31013)
 
-
-## MODEL EVALUATION
-
-The model performance is evaluated using:
-
-- Mean Absolute Error (MAE)
-- R2 Score
-
-The evaluation metrics help understand the prediction error and the model's ability to explain sales variation.
+---
 
 ## KEY ANALYSIS
 
@@ -113,10 +182,12 @@ The evaluation metrics help understand the prediction error and the model's abil
 - Identified Quantity and Discount as input features.
 - Used Sales as the target variable.
 - Trained a Linear Regression model.
-- Predicted sales values using testing data.
-- Compared actual and predicted sales.
-- Evaluated the model using MAE and R2 Score.
-- Visualized the prediction results.
+- Generated predicted sales values.
+- Calculated model coefficients and intercept.
+- Evaluated model performance using MAE and R2 Score.
+- Visualized actual and predicted sales values.
+
+---
 
 ## KEY OUTCOMES
 
@@ -124,10 +195,15 @@ The evaluation metrics help understand the prediction error and the model's abil
 - Implemented a Linear Regression model.
 - Performed training and testing.
 - Generated predicted sales values.
-- Evaluated model performance.
+- Evaluated the model using MAE and R2 Score.
+- Obtained model coefficients and intercept.
 - Created an actual vs predicted sales visualization.
 - Predicted sales for new input values.
 
+---
+
 ## CONCLUSION
 
-This project demonstrates the implementation of a Linear Regression model for sales prediction using Quantity and Discount as input features. It provides practical experience in data exploration, model training, prediction, evaluation, and visualization using Python and Scikit-learn.
+This project demonstrates the implementation of a Linear Regression model for sales prediction using Quantity and Discount as input features. It provides practical experience in dataset exploration, model development, prediction, evaluation, and visualization using Python and Scikit-learn.
+
+---
